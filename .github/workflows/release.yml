@@ -87,6 +87,7 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
+          prerelease: ${{ contains(github.ref_name, '-') }}
           files: |
             dist/lao-tzu-taoteching-farsi-${{ steps.name.outputs.version }}.pdf
             dist/lao-tzu-taoteching-farsi-${{ steps.name.outputs.version }}-mobile.pdf
